@@ -1,0 +1,19 @@
+# Angular
+frontend/node_modules/
+frontend/dist/
+
+# .NET
+backend/bin/
+backend/obj/
+
+# OS/Editor files
+.DS_Store
+.vscode/
+
+# Ignore Visual Studio generated files
+.vs/
+*.user
+*.suo
+bin/
+obj/
+
