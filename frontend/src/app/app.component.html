@@ -1,0 +1,87 @@
+<!-- 
+
+<div class="app">
+  <h1>HTML + CSS Generator</h1>
+
+  <textarea [(ngModel)]="prompt" rows="6" placeholder="Give me a Prompt to generate a page...."></textarea>
+  <button (click)="generate()" [disabled]="isLoading">Generate</button>
+
+  <div *ngIf="isLoading">Generating…</div>
+
+  
+
+
+   <div *ngIf="htmlCode" class="result-container">
+    <div class="preview-box">
+      <h3>Live Preview</h3>
+      <iframe 
+        [srcdoc]="safeSrcDoc"
+        sandbox="allow-same-origin allow-scripts allow-forms">
+      </iframe>
+    </div>
+
+    <div class="code-box">
+      <h3>HTML Output</h3>
+       <app-monaco-editor [code]="htmlCode" language="html"></app-monaco-editor>
+
+    </div> 
+  </div>
+</div> -->
+
+<!-- <router-outlet></router-outlet> -->
+
+<div class="app">
+  <h1>HTML + CSS Generator</h1>
+
+  <textarea
+    [(ngModel)]="prompt"
+    rows="6"
+    placeholder="Give me a prompt to generate a page...">
+  </textarea>
+
+  <button (click)="generate()" [disabled]="isLoading">
+    {{ isLoading ? 'Generating…' : 'Generate' }}
+  </button>
+
+  <div *ngIf="isLoading">Generating…</div>
+
+  <!-- Toolbar -->
+  <div class="toolbar" *ngIf="htmlCode">
+    <button (click)="copyCode()">📋 Copy Code</button>
+    <button (click)="downloadHTML()">⬇ Download HTML</button>
+    <!-- <button (click)="updatePreview()">Update Live Preview</button> -->
+    <button (click)="toggleLivePreview()">
+    {{ isLivePreview ? '⏸ Live Preview OFF' : '▶ Live Preview ON' }}
+  </button>
+   <button (click)="resetPreview()">♻ Reset Preview</button>
+  <button (click)="resetEditor()">🧹 Reset Editor</button>
+  </div>
+
+  <!-- Result -->
+  <div *ngIf="htmlCode" class="result-container">
+
+    <!-- Live Preview -->
+    <div class="preview-box">
+      <h3>Live Preview</h3>
+      <iframe
+        [srcdoc]="safeSrcDoc"
+        sandbox="allow-same-origin allow-scripts allow-forms">
+      </iframe>
+      
+    </div>
+
+    <!-- Code Editor -->
+    <div class="code-box">
+      <h3>HTML Output</h3>
+
+      <!-- ✅ CORRECT SELECTOR + AUTO UPDATE -->
+      <app-monaco-editor
+        [code]="htmlCode"
+        language="html"
+        (codeChange)="onCodeChange($event)">
+      </app-monaco-editor>
+
+    </div>
+
+  </div>
+</div>
