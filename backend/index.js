@@ -24,7 +24,7 @@ const openai = new OpenAI({
 async function generateCode(prompt) {
   const response = await openai.chat.completions.create(
     {
-      model: "x-ai/grok-4.1-fast:free", 
+      model: "mistralai/devstral-2512:free", 
       messages: [
         {
           role: "system",
